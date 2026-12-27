@@ -3,29 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xUUKEckxrCUUjr3G/P+V2jAYSEQ3i2QYG+/+BH6fbuM='; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow">
-<meta name="omsi-durum" content="kapali">
-<title>Site geçici olarak kapalı</title>
-<meta name="description" content="OMSI Garaj sitesi geçici olarak kapalı.">
-<style>:root{color-scheme:light dark;--sari:#F2C200;--tabela:#14181A;--tabela-yazi:#F3F0CF;--zemin:#E4E8E8;--yazi:#1C2629;--ikincil:#4A5659}
-@media (prefers-color-scheme:dark){:root{--zemin:#20282B;--yazi:#E8EEEC;--ikincil:#B4BEC0}}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--zemin);color:var(--yazi);font-family:system-ui,"Segoe UI",Arial,sans-serif}
-body{min-height:100vh;display:flex;flex-direction:column}
-.ust{height:16px;background:var(--sari)}
-.ana{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
-.tabela{background:var(--tabela);color:var(--tabela-yazi);border:3px solid var(--sari);border-radius:8px;padding:18px 36px;font-size:clamp(22px,4.6vw,36px);font-weight:700;letter-spacing:.04em;max-width:100%}
-h1{margin:32px 0 10px;font-size:clamp(22px,4.4vw,34px);font-weight:700;line-height:1.25}
-p{margin:0;font-size:clamp(16px,2.4vw,20px);color:var(--ikincil)}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OMSI Garaj: OMSI 2 otobüslerini değiştir</title>
+<meta name="description" content="OMSI Garaj, OMSI 2 otobüslerinin direksiyonunu, kornasını, parçalarını ve kokpit yüzeylerini Blender olmadan değiştirir. Windows için ücretsiz indirilir.">
+<link rel="canonical" href="https://omsigarage.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OMSI Garaj">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="OMSI Garaj: OMSI 2 otobüslerini değiştir">
+<meta property="og:description" content="OMSI Garaj, OMSI 2 otobüslerinin direksiyonunu, kornasını, parçalarını ve kokpit yüzeylerini Blender olmadan değiştirir. Windows için ücretsiz indirilir.">
+<meta property="og:url" content="https://omsigarage.github.io/">
+<meta property="og:image" content="https://omsigarage.github.io/varlik/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/varlik/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/varlik/site.css">
+<link rel="preload" href="/varlik/yazitipi/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/varlik/yazitipi/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/varlik/site.js" defer></script>
 </head>
 <body>
-<div class="ust"></div>
-<main class="ana">
-<div class="tabela">Servis dışı</div>
-<h1>Site geçici olarak kapalı.</h1>
-<p>Kısa süre sonra yeniden bak.</p>
+<a class="atla" href="#icerik">Ana içeriğe geç</a>
+<main id="icerik" class="ana">
+<section class="giris" aria-labelledby="baslik">
+<header class="ust">
+<a class="marka" href="/"><img src="/varlik/favicon.svg" width="36" height="36" alt=""><span>OMSI Garaj</span></a>
+<nav class="gezinti" aria-label="Ana gezinti">
+<a href="/#program">Program</a>
+<a href="/modlar/">Modlar</a>
+<a href="/#sorular">Sorular</a>
+</nav>
+</header>
+<div class="giris-satir">
+<div class="on">
+<div class="tabela" id="tabela" role="group" aria-roledescription="döner tabela" aria-label="Durak tabelası" tabindex="-1">
+<div class="kumas">
+<ol class="bez" aria-label="Duraklar">
+<li data-d="0">Parça ekle</li>
+<li data-d="1">Koltuklar</li>
+<li data-d="2">Tekerlekler</li>
+<li data-d="-1">Plaka</li>
+</ol>
+<div class="golge" aria-hidden="true"></div>
+</div>
+<div class="kumanda">
+<button type="button" class="kumanda-dugme" data-yon="-1" aria-label="Önceki durak"><svg class="ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 6 19 15H5Z" fill="currentColor"/></svg></button>
+<button type="button" class="kumanda-dugme asagi" data-yon="1" aria-label="Sonraki durak"><svg class="ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 6 19 15H5Z" fill="currentColor"/></svg></button>
+</div>
+</div>
+<figure class="cam">
+<div class="sahne">
+<figure class="durak aktif" data-durak="0">
+<img src="/varlik/program/durak-1.jpg" width="676" height="433" alt="Parça ekle: kokpitte sahneye yerleştirilen bir parça kutusu.">
+</figure>
+<figure class="durak" data-durak="1">
+<img src="/varlik/program/durak-2.jpg" width="676" height="493" alt="Koltuklar: yolcu koltuklarının kumaş önizlemesi." loading="lazy">
+</figure>
+<figure class="durak" data-durak="2">
+<img src="/varlik/program/durak-3.jpg" width="676" height="493" alt="Tekerlekler: dış görünümde otobüs, tekerlekler seçili." loading="lazy">
+</figure>
+<figure class="durak kadraj-tam" data-durak="3">
+<picture><source media="(max-width: 640px)" srcset="/varlik/sahne/plaka-4-3.jpg"><img src="/varlik/sahne/plaka-16-9.jpg" width="1280" height="720" alt="Plaka: otobüs dış görünümde, plaka ayarı açık." loading="lazy"></picture>
+</figure>
+</div>
+</figure>
+<p class="gizli" role="status" aria-live="polite"></p>
+<div class="altyazilar" aria-live="off">
+<div class="yazi aktif" data-durak="0">
+<p>Başka bir otobüsten ya da 3B model dosyasından parça alır, sahnede sürükleyerek yerleştirirsin.</p>
+
+</div>
+<div class="yazi" data-durak="1">
+<p>Koltuk kumaşını programın hazır malzemelerinden ya da başka bir otobüsün koltuğundan alırsın.</p>
+
+</div>
+<div class="yazi" data-durak="2">
+<p>Yol tekerleklerini başka bir otobüsten ya da bir dosyadan değiştirir; ön, arka ya da hepsini seçersin.</p>
+
+</div>
+<div class="yazi" data-durak="3">
+<p>Sabit bir plaka yazısı yazarsın. Plaka kaydı olmayan otobüste bu bölüm değişmez.</p>
+<img class="kalip" src="/varlik/program/plaka-kalip.jpg" width="278" height="61" alt="Örnek plaka: 34 ABC 123, TR biçimi.">
+</div>
+</div>
+</div>
+<div class="giris-metin">
+<h1 id="baslik">Otobüsünü Blender açmadan değiştir.</h1>
+<p class="lead">Tabeladaki her durak, programda değiştirebildiğin bir şey.</p>
+<div class="indir-satir"><a class="dugme" href="/indir/OMSI-Garaj_0.3.0_x64-setup.exe" download>OMSI Garaj 0.3.0'ı indir</a><span class="kucuk">Windows için, 4,2 MB, ücretsiz</span></div>
+</div>
+</div>
+</section>
+<section class="bolum" id="program" aria-labelledby="degisen-baslik">
+<h2 id="degisen-baslik">Neler değiştirebilirsin</h2>
+<div class="hatlar">
+<div class="hat">
+<h3>Kokpit</h3>
+<ol class="duraklar">
+<li><span class="ad">Direksiyon</span> <span class="acik">Başka bir otobüsten ya da 3B model dosyasından alıp takarsın.</span></li>
+<li class="gorselli"><a class="ad" href="#tabela" data-durak="1">Koltuk kumaşı</a> <span class="acik">Programın malzemelerinden ya da başka bir otobüsten.</span></li>
+<li><span class="ad">Kaplama</span> <span class="acik">Kokpit yüzeyini sedef, ceviz, karbon ya da deri gibi hazır malzemelerle kaplarsın.</span></li>
+<li class="gorselli"><a class="ad" href="#tabela" data-durak="0">Parça ekleme</a> <span class="acik">Başka bir otobüsten ya da 3B model dosyasından.</span></li>
+</ol>
+</div>
+<div class="hat">
+<h3>Dış</h3>
+<ol class="duraklar">
+<li><span class="ad">Far ve sinyal</span> <span class="acik">Far rengini ve sinyalin yanma biçimini değiştirirsin.</span></li>
+<li><span class="ad">Kapılar</span> <span class="acik">Kapı yapraklarını başka bir otobüsten ya da dosyadan değiştirirsin.</span></li>
+<li class="gorselli"><a class="ad" href="#tabela" data-durak="2">Tekerlekler</a> <span class="acik">Yol tekerleklerinin jantını değiştirirsin.</span></li>
+<li><span class="ad">Gövde boyası</span> <span class="acik">Yeni bir boya dosyası eklenir; model dosyası aynı kalır.</span></li>
+<li class="gorselli"><a class="ad" href="#tabela" data-durak="3">Plaka</a> <span class="acik">Sabit plaka yazısını değiştirirsin.</span></li>
+<li><span class="ad">Yolcu tabelası</span> <span class="acik">Tabela yazı tipini ve rengini değiştirirsin.</span></li>
+</ol>
+</div>
+<div class="hat">
+<h3>Ses</h3>
+<ol class="duraklar">
+<li><span class="ad">Korna</span> <span class="acik">Başka bir otobüsten ya da bir ses dosyasından.</span></li>
+<li><span class="ad">Tek tek sesler</span> <span class="acik">Seçtiğin seslerin dosyasını WAV, MP3, OGG ya da FLAC ile değiştirirsin.</span></li>
+<li><span class="ad">Motor seti</span> <span class="acik">Bir otobüsün motor seslerini, uyumlu başka bir otobüsünkiyle değiştirirsin.</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section class="bolum" aria-labelledby="nasil-baslik">
+<h2 id="nasil-baslik">Nasıl kullanılır</h2>
+<ol class="adimlar">
+<li><b>OMSI 2 klasörünü seç.</b> İçinde <code>Vehicles</code> klasörü ve <code>Omsi.exe</code> dosyası olan klasör OMSI 2 kurulumu sayılır.</li>
+<li><b>Otobüsünü seç, bir bölüm aç.</b> Kaynağı seçip değişikliği sahnede önizlersin.</li>
+<li><b>Uygula, gerekirse geri al.</b> Her değişiklikten önce <code>.cfg</code> dosyasının aslı yedeklenir. Gerekirse Geçmiş bölümünden geri alırsın.</li>
+</ol>
+</section>
+
+<section class="bolum indir" id="indir" aria-labelledby="indir-baslik">
+<h2 id="indir-baslik">İndir</h2>
+<div class="indir-blok">
+<div class="indir-eylem">
+<p class="beta">Bu sürüm beta ve oyunda henüz az denendi. Bir değişiklikten önce otobüsünün yedeğini al ve OMSI 2'yi kapat.</p>
+<p><a class="dugme" href="/indir/OMSI-Garaj_0.3.0_x64-setup.exe" download>OMSI Garaj 0.3.0'ı indir</a></p>
+<p class="kucuk">Windows uyarı gösterirse <a href="#sorular">Sorular</a> bölümüne bak.</p>
+</div>
+<dl class="bilgi">
+<div><dt>Sürüm</dt><dd>0.3.0</dd></div>
+<div><dt>Yayım</dt><dd>25 Aralık 2026</dd></div>
+<div><dt>Boyut</dt><dd>4,2 MB</dd></div>
+<div class="tam"><dt>Dosya</dt><dd>OMSI-Garaj_0.3.0_x64-setup.exe</dd></div>
+<div class="tam sha"><dt>SHA-256 <button type="button" class="ikincil kopyala" data-kopyala="3054bc1113eb75b39e4aaca94ea858725b2623f8eb6f627eb4a577b03bf658ab">Kopyala</button></dt><dd><code>3054bc11 13eb75b3 9e4aaca9 4ea85872 5b2623f8 eb6f627e b4a577b0 3bf658ab</code></dd></div>
+</dl>
+</div>
+
+<div class="notlar">
+<div>
+<h3>Bu sürümde</h3>
+<ul class="duz"><li>Kokpit yüzeyini sedef, ceviz, karbon, deri gibi hazır malzemelerle kaplama.</li><li>Far rengini ve sinyalin yanma biçimini değiştirme.</li><li>Kapı yapraklarını, jantları ve koltuk kumaşlarını değiştirme.</li><li>Gövde boyasını yeni bir dosya olarak ekleme; model dosyası aynı kalır.</li><li>Plaka metnini ve yolcu tabelasının yazı tipini değiştirme.</li><li>Parçaları .garajpart dosyası olarak dışa aktarma ve içe alma.</li><li>Parçayı sahnede fareyle yerleştirme.</li><li>Motor seti ve tek tek ses dosyalarını değiştirme.</li><li>Her değişikliği yedekleyip Geçmiş bölümünden geri alma.</li></ul>
+</div>
+<div>
+<h3>Bilinen sorunlar</h3>
+<ul class="duz"><li>Bazı otobüslerde yeni korna oyunda duyulmuyor.</li><li>Bazı otobüslerde değiştirilen kapı bozuk görünebiliyor.</li><li>0.4.0&#39;da düzeltmeye çalışıyoruz. Değişiklikleri Geçmiş bölümünden geri alabilirsin.</li></ul>
+</div>
+</div>
+</section>
+<section class="bolum sorular" id="sorular" aria-labelledby="sorular-baslik">
+<h2 id="sorular-baslik">Sorular</h2>
+<details>
+<summary>Windows neden uyarı veriyor?</summary>
+<p>Dosya dijital imzalı değil. Bu yüzden Windows "bilinmeyen yayıncı" uyarısı gösterebilir. Dosyayı yalnız bu sayfadan indir, SHA-256 değerini karşılaştır. Güvenlik programını kapatman önerilmez.</p>
+<p>Windows PowerShell'de karşılaştırmak için: <code>Get-FileHash dosya.exe -Algorithm SHA256</code></p>
+</details>
+<details>
+<summary>Değişikliği geri alabilir miyim?</summary>
+<p>Evet. Her değişiklikten önce değişecek <code>.cfg</code> dosyasının aslı yedeklenir. Geçmiş bölümündeki "Geri al" ile dönersin. En yeni değişiklik önce geri alınır. Dosya program dışında değiştiyse geri alma durur ve hiçbir dosyanın üzerine yazılmaz.</p>
+</details>
+<details>
+<summary>Otobüsüm bozulur mu?</summary>
+<p>Her değişiklikten önce yedek alınır; yedek yazılamazsa hiçbir şey değişmez. Yine de kendi yedeğini al ve değişiklik yaparken OMSI 2'yi kapalı tut.</p>
+</details>
+<details>
+<summary>Hangi dosyalara dokunur?</summary>
+<p>Otobüsün <code>model.cfg</code> ve <code>sound.cfg</code> dosyalarında yalnız ilgili satırları değiştirir. Yeni dosyaları <code>Model\OMSI_Garaj</code> ve <code>Sound\OMSI_Garaj</code> klasörlerine yazar; gerekirse doku kopyaları <code>Texture</code> klasörüne eklenir. Var olan <code>.o3d</code>, <code>.wav</code> ve doku dosyalarının üzerine yazmaz.</p>
+</details>
+<details>
+<summary>OMSI 2'yi bulamazsa ne yapmalıyım?</summary>
+<p><code>Vehicles</code> klasörü ve <code>Omsi.exe</code> dosyası olan ana klasörü elle seç.</p>
+</details>
+<details>
+<summary>Ücretli mi?</summary>
+<p>Hayır, ücretsiz.</p>
+</details>
+<details>
+<summary>Kaynak kodu açık mı?</summary>
+<p>Şimdilik kapalı. İleride açmayı düşünüyorum.</p>
+</details>
+</section>
 </main>
+<footer class="alt">
+<p>OMSI Garaj bağımsız bir projedir. OMSI 2 ve yapımcısıyla bağlantısı yoktur.</p>
+<p class="alt-satir"><a href="/">Ana sayfa</a> <a href="/modlar/">Modlar</a> <a href="/#sorular">Sorular</a> <a href="/varlik/yazitipi/OFL-Barlow.txt">Barlow lisansı</a> <a href="/varlik/yazitipi/OFL-Barlow-Condensed.txt">Barlow Condensed lisansı</a></p>
+</footer>
 </body>
 </html>
